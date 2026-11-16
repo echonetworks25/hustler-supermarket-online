@@ -13,7 +13,6 @@ import vimLogoAsset from "@/assets/brand/vim-logo.jpg.asset.json";
 import produceAsset from "@/assets/products/produce.jpg.asset.json";
 import greengrocerAsset from "@/assets/products/greengrocer.jpg.asset.json";
 import coffeeAsset from "@/assets/products/nescafe-classic.jpg.asset.json";
-import toothpasteAsset from "@/assets/products/pepsodent-toothpaste.jpg.asset.json";
 import waterAsset from "@/assets/products/sidi-ali-water.jpg.asset.json";
 import riceAsset from "@/assets/products/sunrice-basmati.jpg.asset.json";
 import freshMarketAsset from "@/assets/products/fresh-market.jpg.asset.json";
@@ -27,6 +26,7 @@ import pampersAsset from "@/assets/products/local/pampers-diapers.png.asset.json
 import hurricaneAsset from "@/assets/products/local/hurricane-toilet-cleaner.png.asset.json";
 import popcornAsset from "@/assets/products/local/popcorn.png.asset.json";
 import fantaAsset from "@/assets/products/local/fanta.png.asset.json";
+import pepsodent150Asset from "@/assets/products/local/pepsodent-cavity-fighter-150g.jpg.asset.json";
 
 function assetUrl(asset: { url?: string }): string {
   return asset.url ?? "";
@@ -157,9 +157,9 @@ export const products: ShopProduct[] = [
     name: "Pepsodent Cavity Fighter",
     brand: "Pepsodent",
     category: "Personal care",
-    amount: "120 g",
+    amount: "150 g",
     price: 220,
-    img: assetUrl(toothpasteAsset),
+    img: assetUrl(pepsodent150Asset),
     description: "Daily toothpaste for a fresh, clean feeling.",
   },
   {
