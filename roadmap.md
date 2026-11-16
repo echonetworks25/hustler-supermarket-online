@@ -1,4 +1,4 @@
-- [ ] Replace the template with the Hustler Supermarket mobile-first storefront and branded styles.
-- [ ] Add supplied promotional artwork, product imagery, and a custom cigar promotion image.
-- [ ] Add interactive product details, cart, checkout, login, delivery information, and cookie settings.
+- [x] Replace the template with the Hustler Supermarket mobile-first storefront and branded styles.
+- [x] Add supplied promotional artwork, locally relevant product imagery, and a custom cigar promotion image.
+- [x] Add interactive product details, cart, checkout, login, delivery information, and cookie settings.
 - [ ] Verify the main shopping flow on desktop and mobile, run existing tests, and commit the changes.

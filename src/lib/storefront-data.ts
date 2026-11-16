@@ -10,13 +10,8 @@ import sunlightLogoAsset from "@/assets/brand/sunlight-logo.jpg.asset.json";
 import sunriseLogoAsset from "@/assets/brand/sunrise-logo.png.asset.json";
 import dettolLogoAsset from "@/assets/brand/dettol-logo.jpg.asset.json";
 import vimLogoAsset from "@/assets/brand/vim-logo.jpg.asset.json";
-import blueBandProductAsset from "@/assets/products/blue-band-spread.jpg.asset.json";
-import milkAsset from "@/assets/products/brookside-whole-milk.jpg.asset.json";
-import yoghurtAsset from "@/assets/products/brookside-yoghurt.jpg.asset.json";
-import dettolProductAsset from "@/assets/products/dettol-soap.jpg.asset.json";
 import produceAsset from "@/assets/products/produce.jpg.asset.json";
 import greengrocerAsset from "@/assets/products/greengrocer.jpg.asset.json";
-import marketAsset from "@/assets/products/market-groceries.jpg.asset.json";
 import coffeeAsset from "@/assets/products/nescafe-classic.jpg.asset.json";
 import toothpasteAsset from "@/assets/products/pepsodent-toothpaste.jpg.asset.json";
 import waterAsset from "@/assets/products/sidi-ali-water.jpg.asset.json";
@@ -26,8 +21,8 @@ import cigarProductAsset from "@/assets/products/leka-cigar.jpg.asset.json";
 import ilaraMilkAsset from "@/assets/products/local/ilara-milk.png.asset.json";
 import bioYoghurtAsset from "@/assets/products/local/bio-yoghurt.png.asset.json";
 import blueBand250Asset from "@/assets/products/local/blue-band-250g.png.asset.json";
-import sunflowerSoapAsset from "@/assets/products/local/sunlight-soap.png.asset.json";
-import rinaOilAsset from "@/assets/products/local/rina-oil.png.asset.json";
+import sunlightSoapAsset from "@/assets/products/local/sunlight-soap.png.asset.json";
+import ufutaOilAsset from "@/assets/products/local/rina-oil.png.asset.json";
 import pampersAsset from "@/assets/products/local/pampers-diapers.png.asset.json";
 import hurricaneAsset from "@/assets/products/local/hurricane-toilet-cleaner.png.asset.json";
 import popcornAsset from "@/assets/products/local/popcorn.png.asset.json";
@@ -79,7 +74,7 @@ export const products: ShopProduct[] = [
     description: "A sample cigar listing for the Cigars & spirits section.",
   },
   {
-    id: "brookside-milk",
+    id: "ilara-milk",
     name: "Ilara Fresh Whole Milk",
     brand: "Ilara",
     category: "Drinks",
@@ -87,7 +82,7 @@ export const products: ShopProduct[] = [
     price: 74,
     img: assetUrl(ilaraMilkAsset),
     origin: "Made in Kenya",
-    description: "Fresh-tasting whole milk from a familiar Kenyan dairy brand.",
+    description: "Fresh whole milk in a handy 500 ml pouch.",
   },
   {
     id: "blue-band-original",
@@ -103,7 +98,7 @@ export const products: ShopProduct[] = [
     description: "A familiar family favourite for breakfast, baking and snacks.",
   },
   {
-    id: "brookside-yoghurt",
+    id: "bio-strawberry-yoghurt",
     name: "Bio Strawberry Yoghurt",
     brand: "Bio",
     category: "Fresh food",
@@ -111,12 +106,12 @@ export const products: ShopProduct[] = [
     price: 135,
     img: assetUrl(bioYoghurtAsset),
     origin: "Keep refrigerated",
-    description: "Creamy strawberry yoghurt for an easy breakfast or snack.",
+    description: "A small, creamy strawberry yoghurt for an easy snack.",
   },
   {
-    id: "sunrice-basmati",
-    name: "Pearl Basmati Rice",
-    brand: "Pearl",
+    id: "pearl-basmati-rice",
+    name: "Sunrice Basmati Rice",
+    brand: "Sunrice",
     category: "Food cupboard",
     amount: "2 kg",
     price: 649,
@@ -148,13 +143,13 @@ export const products: ShopProduct[] = [
     description: "Still drinking water for the home or on the go.",
   },
   {
-    id: "dettol-soap",
+    id: "sunlight-long-bar-soap",
     name: "Sunlight Long Bar Soap",
     brand: "Sunlight",
     category: "Personal care",
     amount: "700 g",
     price: 145,
-    img: assetUrl(sunflowerSoapAsset),
+    img: assetUrl(sunlightSoapAsset),
     description: "A multipurpose long bar soap for everyday laundry.",
   },
   {
@@ -168,46 +163,46 @@ export const products: ShopProduct[] = [
     description: "Daily toothpaste for a fresh, clean feeling.",
   },
   {
-    id: "fresh-avocados",
-    name: "Ripe Avocados",
+    id: "fresh-produce-selection",
+    name: "Market Fresh Produce",
     brand: "Market fresh",
     category: "Fresh food",
-    amount: "Each",
-    price: 45,
+    amount: "Seasonal selection",
+    price: 180,
     img: assetUrl(produceAsset),
     origin: "Fresh produce",
-    description: "A simple seasonal selection, picked for the market.",
+    description: "A colourful selection of fresh fruit and vegetables.",
   },
   {
     id: "fresh-vegetables",
     name: "Fresh Market Vegetables",
     brand: "Market fresh",
     category: "Fresh food",
-    amount: "Per kg",
-    price: 180,
+    amount: "Fresh ingredients",
+    price: 240,
     img: assetUrl(greengrocerAsset),
     origin: "Fresh produce",
     description: "A fresh market selection for the kitchen.",
   },
   {
-    id: "fresh-spinach",
-    name: "Baby Spinach",
+    id: "market-fresh-bowl",
+    name: "Fresh Market Bowl",
     brand: "Market fresh",
     category: "Fresh food",
-    amount: "Bunch",
+    amount: "Ready to serve",
     price: 60,
     img: assetUrl(freshMarketAsset),
-    description: "Fresh greens ready for your next meal.",
+    description: "A colourful bowl made with fresh market ingredients.",
   },
   {
-    id: "market-favourites",
-    name: "Rina Cooking Oil",
-    brand: "Rina",
+    id: "ufuta-cooking-oil",
+    name: "Ufuta Cooking Oil",
+    brand: "Ufuta",
     category: "Food cupboard",
     amount: "2 L",
     price: 590,
-    img: assetUrl(rinaOilAsset),
-    description: "A Kenyan kitchen staple for everyday cooking.",
+    img: assetUrl(ufutaOilAsset),
+    description: "Everyday cooking oil for home meals.",
   },
   {
     id: "fanta-orange",
@@ -252,10 +247,30 @@ export const products: ShopProduct[] = [
 ];
 
 export const promotions = [
-  { name: "Bio yoghurt", src: assetUrl(bioPromoAsset), className: "promo-bio", alt: "Bio yoghurt promotional artwork" },
-  { name: "Blue Band", src: assetUrl(blueBandPromoAsset), className: "promo-blueband", alt: "Blue Band promotional artwork" },
-  { name: "Care at home", src: assetUrl(niveaPromoAsset), className: "promo-care", alt: "Care at home promotional artwork" },
-  { name: "Colgate", src: assetUrl(colgatePromoAsset), className: "promo-colgate", alt: "Colgate promotional artwork" },
+  {
+    name: "Bio yoghurt",
+    src: assetUrl(bioPromoAsset),
+    className: "promo-bio",
+    alt: "Bio yoghurt promotional artwork",
+  },
+  {
+    name: "Blue Band",
+    src: assetUrl(blueBandPromoAsset),
+    className: "promo-blueband",
+    alt: "Blue Band promotional artwork",
+  },
+  {
+    name: "Care at home",
+    src: assetUrl(niveaPromoAsset),
+    className: "promo-care",
+    alt: "Care at home promotional artwork",
+  },
+  {
+    name: "Colgate",
+    src: assetUrl(colgatePromoAsset),
+    className: "promo-colgate",
+    alt: "Colgate promotional artwork",
+  },
 ];
 
 export const brandMarks = [
@@ -271,10 +286,18 @@ export const brandMarks = [
 export const productPrice = (price: number) => `KES ${price.toLocaleString("en-KE")}`;
 export const deliveryFee = 150;
 
+export function calculateOrderTotal(subtotal: number, fee = deliveryFee) {
+  return subtotal + (subtotal > 0 ? fee : 0);
+}
+
 export function calculateSubtotal(items: ShopProduct[], quantities: Record<string, number>) {
   return items.reduce((sum, item) => sum + item.price * (quantities[item.id] ?? 0), 0);
 }
 
 export function countItems(quantities: Record<string, number>) {
   return Object.values(quantities).reduce((total, quantity) => total + quantity, 0);
+}
+
+export function requiresAgeConfirmation(product: ShopProduct, ageVerified: boolean) {
+  return product.category === "Cigars & spirits" && !ageVerified;
 }
