@@ -1,51 +1,58 @@
-import logoAsset from "@/assets/brand/hustler-logo-source.png.asset.json";
-import bioPromoAsset from "@/assets/brand/bio-yoghurt-promo.jpg.asset.json";
-import blueBandPromoAsset from "@/assets/brand/blue-band-promo.jpg.asset.json";
-import colgatePromoAsset from "@/assets/brand/colgate-promo.jpg.asset.json";
-import niveaPromoAsset from "@/assets/brand/nivea-promo.jpg.asset.json";
-import bioLogoAsset from "@/assets/brand/bio-logo.jpg.asset.json";
-import nescafeLogoAsset from "@/assets/brand/nescafe-logo.png.asset.json";
-import pepsodentLogoAsset from "@/assets/brand/pepsodent-logo.jpg.asset.json";
-import sunlightLogoAsset from "@/assets/brand/sunlight-logo.jpg.asset.json";
-import sunriseLogoAsset from "@/assets/brand/sunrise-logo.png.asset.json";
-import dettolLogoAsset from "@/assets/brand/dettol-logo.jpg.asset.json";
-import vimLogoAsset from "@/assets/brand/vim-logo.jpg.asset.json";
-import produceAsset from "@/assets/products/produce.jpg.asset.json";
-import greengrocerAsset from "@/assets/products/greengrocer.jpg.asset.json";
-import coffeeAsset from "@/assets/products/nescafe-classic.jpg.asset.json";
-import waterAsset from "@/assets/products/sidi-ali-water.jpg.asset.json";
-import riceAsset from "@/assets/products/sunrice-basmati.jpg.asset.json";
-import freshMarketAsset from "@/assets/products/fresh-market.jpg.asset.json";
-import cigarProductAsset from "@/assets/products/leka-cigar.jpg.asset.json";
-import ilaraMilkAsset from "@/assets/products/local/ilara-milk.png.asset.json";
-import bioYoghurtAsset from "@/assets/products/local/bio-yoghurt.png.asset.json";
-import blueBand250Asset from "@/assets/products/local/blue-band-250g.png.asset.json";
-import sunlightSoapAsset from "@/assets/products/local/sunlight-soap.png.asset.json";
-import ufutaOilAsset from "@/assets/products/local/rina-oil.png.asset.json";
-import pampersAsset from "@/assets/products/local/pampers-diapers.png.asset.json";
-import hurricaneAsset from "@/assets/products/local/hurricane-toilet-cleaner.png.asset.json";
-import popcornAsset from "@/assets/products/local/popcorn.png.asset.json";
-import fantaAsset from "@/assets/products/local/fanta.png.asset.json";
-import pepsodent150Asset from "@/assets/products/local/pepsodent-cavity-fighter-150g.jpg.asset.json";
+import logoAsset from "@/assets/brand/hustler-logo-source.png";
+import bioPromoAsset from "@/assets/brand/bio-yoghurt-promo.png";
+import blueBandPromoAsset from "@/assets/brand/blue-band-promo.jpg";
+import colgatePromoAsset from "@/assets/brand/colgate-promo.jpg";
+import niveaPromoAsset from "@/assets/brand/nivea-promo.jpg";
+import bioLogoAsset from "@/assets/brand/bio-logo.jpg";
+import nescafeLogoAsset from "@/assets/brand/nescafe-logo.png";
+import pepsodentLogoAsset from "@/assets/brand/pepsodent-logo.jpg";
+import sunlightLogoAsset from "@/assets/brand/sunlight-logo.jpg";
+import sunriseLogoAsset from "@/assets/brand/sunrise-logo.png";
+import dettolLogoAsset from "@/assets/brand/dettol-logo.jpg";
+import vimLogoAsset from "@/assets/brand/vim-logo.jpg";
+import produceAsset from "@/assets/products/produce.jpg";
+import greengrocerAsset from "@/assets/products/greengrocer.jpg";
+import coffeeAsset from "@/assets/products/nescafe-classic.jpg";
+import waterAsset from "@/assets/products/sidi-ali-water.jpg";
+import riceAsset from "@/assets/products/sunrice-basmati.jpg";
+import marketGroceriesAsset from "@/assets/products/market-groceries.jpg";
+import freshMarketAsset from "@/assets/products/fresh-market.jpg";
+import cigarProductAsset from "@/assets/products/leka-cigar.jpg";
+import ilaraMilkAsset from "@/assets/products/local/ilara-milk.png";
+import bioYoghurtAsset from "@/assets/products/local/bio-yoghurt.png";
+import blueBand250Asset from "@/assets/products/local/blue-band-250g.png";
+import sunlightSoapAsset from "@/assets/products/local/sunlight-soap.png";
+import ufutaOilAsset from "@/assets/products/local/rina-oil.png";
+import pampersAsset from "@/assets/products/local/pampers-diapers.png";
+import hurricaneAsset from "@/assets/products/local/hurricane-toilet-cleaner.png";
+import popcornAsset from "@/assets/products/local/popcorn.png";
+import fantaAsset from "@/assets/products/local/fanta.png";
+import pepsodent150Asset from "@/assets/products/local/pepsodent-cavity-fighter-150g.jpg";
 
-function assetUrl(asset: { url?: string }): string {
-  return asset.url ?? "";
-}
-
-export const logoUrl = assetUrl(logoAsset);
+export const logoUrl = logoAsset;
 
 export const categories = [
   { name: "All groceries", icon: "basket" },
-  { name: "Fresh food", icon: "leaf" },
+  { name: "Fresh food", icon: "leafy-green" },
   { name: "Food cupboard", icon: "basket" },
   { name: "Drinks", icon: "cup" },
-  { name: "Personal care", icon: "sparkles" },
+  { name: "Personal care", icon: "hand-heart" },
   { name: "Home care", icon: "home" },
   { name: "Baby & kids", icon: "baby" },
   { name: "Cigars & spirits", icon: "glass" },
 ] as const;
 
 export const deliveryLocations = ["Bamburi Fisheries", "Kiembeni"] as const;
+
+export const categoryImages: Record<string, { src: string; alt: string }> = {
+  "Fresh food": { src: produceAsset, alt: "Fresh produce on a market display" },
+  "Food cupboard": { src: marketGroceriesAsset, alt: "Shelves of packaged groceries" },
+  Drinks: { src: fantaAsset, alt: "Fanta Orange soft drink" },
+  "Personal care": { src: pepsodent150Asset, alt: "Pepsodent Cavity Fighter toothpaste" },
+  "Home care": { src: hurricaneAsset, alt: "Hurricane household cleaning product" },
+  "Baby & kids": { src: pampersAsset, alt: "Nipnap baby diapers" },
+  "Cigars & spirits": { src: cigarProductAsset, alt: "Leka cigar" },
+};
 
 export type ShopProduct = {
   id: string;
@@ -70,7 +77,7 @@ export const products: ShopProduct[] = [
     amount: "Each",
     price: 180,
     badge: "18+ only",
-    img: assetUrl(cigarProductAsset),
+    img: cigarProductAsset,
     description: "A sample cigar listing for the Cigars & spirits section.",
   },
   {
@@ -80,7 +87,7 @@ export const products: ShopProduct[] = [
     category: "Drinks",
     amount: "500 ml",
     price: 74,
-    img: assetUrl(ilaraMilkAsset),
+    img: ilaraMilkAsset,
     origin: "Made in Kenya",
     description: "Fresh whole milk in a handy 500 ml pouch.",
   },
@@ -93,7 +100,7 @@ export const products: ShopProduct[] = [
     price: 175,
     oldPrice: 199,
     badge: "Save KES 24",
-    img: assetUrl(blueBand250Asset),
+    img: blueBand250Asset,
     origin: "Easy spread",
     description: "A familiar family favourite for breakfast, baking and snacks.",
   },
@@ -104,7 +111,7 @@ export const products: ShopProduct[] = [
     category: "Fresh food",
     amount: "150 ml",
     price: 135,
-    img: assetUrl(bioYoghurtAsset),
+    img: bioYoghurtAsset,
     origin: "Keep refrigerated",
     description: "A small, creamy strawberry yoghurt for an easy snack.",
   },
@@ -115,7 +122,7 @@ export const products: ShopProduct[] = [
     category: "Food cupboard",
     amount: "2 kg",
     price: 649,
-    img: assetUrl(riceAsset),
+    img: riceAsset,
     origin: "Aromatic basmati",
     description: "Long-grain basmati rice for everyday meals and special suppers.",
   },
@@ -128,7 +135,7 @@ export const products: ShopProduct[] = [
     price: 590,
     oldPrice: 650,
     badge: "Popular",
-    img: assetUrl(coffeeAsset),
+    img: coffeeAsset,
     origin: "Instant coffee",
     description: "A bold, familiar coffee, ready in a cup.",
   },
@@ -139,7 +146,7 @@ export const products: ShopProduct[] = [
     category: "Drinks",
     amount: "1.5 L",
     price: 95,
-    img: assetUrl(waterAsset),
+    img: waterAsset,
     description: "Still drinking water for the home or on the go.",
   },
   {
@@ -149,7 +156,7 @@ export const products: ShopProduct[] = [
     category: "Personal care",
     amount: "700 g",
     price: 145,
-    img: assetUrl(sunlightSoapAsset),
+    img: sunlightSoapAsset,
     description: "A multipurpose long bar soap for everyday laundry.",
   },
   {
@@ -159,7 +166,7 @@ export const products: ShopProduct[] = [
     category: "Personal care",
     amount: "150 g",
     price: 220,
-    img: assetUrl(pepsodent150Asset),
+    img: pepsodent150Asset,
     description: "Daily toothpaste for a fresh, clean feeling.",
   },
   {
@@ -169,7 +176,7 @@ export const products: ShopProduct[] = [
     category: "Fresh food",
     amount: "Seasonal selection",
     price: 180,
-    img: assetUrl(produceAsset),
+    img: produceAsset,
     origin: "Fresh produce",
     description: "A colourful selection of fresh fruit and vegetables.",
   },
@@ -180,7 +187,7 @@ export const products: ShopProduct[] = [
     category: "Fresh food",
     amount: "Fresh ingredients",
     price: 240,
-    img: assetUrl(greengrocerAsset),
+    img: greengrocerAsset,
     origin: "Fresh produce",
     description: "A fresh market selection for the kitchen.",
   },
@@ -191,7 +198,7 @@ export const products: ShopProduct[] = [
     category: "Fresh food",
     amount: "Ready to serve",
     price: 60,
-    img: assetUrl(freshMarketAsset),
+    img: freshMarketAsset,
     description: "A colourful bowl made with fresh market ingredients.",
   },
   {
@@ -201,7 +208,7 @@ export const products: ShopProduct[] = [
     category: "Food cupboard",
     amount: "2 L",
     price: 590,
-    img: assetUrl(ufutaOilAsset),
+    img: ufutaOilAsset,
     description: "Everyday cooking oil for home meals.",
   },
   {
@@ -211,7 +218,7 @@ export const products: ShopProduct[] = [
     category: "Drinks",
     amount: "2 L",
     price: 160,
-    img: assetUrl(fantaAsset),
+    img: fantaAsset,
     description: "A chilled orange soft drink for sharing.",
   },
   {
@@ -221,7 +228,7 @@ export const products: ShopProduct[] = [
     category: "Baby & kids",
     amount: "40 pieces",
     price: 950,
-    img: assetUrl(pampersAsset),
+    img: pampersAsset,
     description: "Everyday baby diapers with a soft, absorbent fit.",
   },
   {
@@ -231,7 +238,7 @@ export const products: ShopProduct[] = [
     category: "Home care",
     amount: "500 ml",
     price: 220,
-    img: assetUrl(hurricaneAsset),
+    img: hurricaneAsset,
     description: "Pine-scented toilet cleaner for the home.",
   },
   {
@@ -241,7 +248,7 @@ export const products: ShopProduct[] = [
     category: "Food cupboard",
     amount: "60 g",
     price: 100,
-    img: assetUrl(popcornAsset),
+    img: popcornAsset,
     description: "Caramel popcorn for a quick sweet snack.",
   },
 ];
@@ -249,38 +256,38 @@ export const products: ShopProduct[] = [
 export const promotions = [
   {
     name: "Bio yoghurt",
-    src: assetUrl(bioPromoAsset),
+    src: bioPromoAsset,
     className: "promo-bio",
     alt: "Bio yoghurt promotional artwork",
   },
   {
     name: "Blue Band",
-    src: assetUrl(blueBandPromoAsset),
+    src: blueBandPromoAsset,
     className: "promo-blueband",
     alt: "Blue Band promotional artwork",
   },
   {
     name: "Care at home",
-    src: assetUrl(niveaPromoAsset),
+    src: niveaPromoAsset,
     className: "promo-care",
     alt: "Care at home promotional artwork",
   },
   {
     name: "Colgate",
-    src: assetUrl(colgatePromoAsset),
+    src: colgatePromoAsset,
     className: "promo-colgate",
     alt: "Colgate promotional artwork",
   },
 ];
 
 export const brandMarks = [
-  { name: "Bio", src: assetUrl(bioLogoAsset) },
-  { name: "Nescafé", src: assetUrl(nescafeLogoAsset) },
-  { name: "Pepsodent", src: assetUrl(pepsodentLogoAsset) },
-  { name: "Sunlight", src: assetUrl(sunlightLogoAsset) },
-  { name: "Sunrice", src: assetUrl(sunriseLogoAsset) },
-  { name: "Dettol", src: assetUrl(dettolLogoAsset) },
-  { name: "Vim", src: assetUrl(vimLogoAsset) },
+  { name: "Bio", src: bioLogoAsset },
+  { name: "Nescafé", src: nescafeLogoAsset },
+  { name: "Pepsodent", src: pepsodentLogoAsset },
+  { name: "Sunlight", src: sunlightLogoAsset },
+  { name: "Sunrice", src: sunriseLogoAsset },
+  { name: "Dettol", src: dettolLogoAsset },
+  { name: "Vim", src: vimLogoAsset },
 ];
 
 export const productPrice = (price: number) => `KES ${price.toLocaleString("en-KE")}`;

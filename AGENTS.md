@@ -32,3 +32,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 Keep catalog browsing, age checks, cart, delivery selection, checkout and sign-in presentation local and demo-only until CRM integration is explicitly requested; do not add persistence or service connections.
+
+Use Nitro's Vercel preset and Build Output API for Vercel deployments; keep storefront images as local imported project assets so the site does not depend on Lovable's asset CDN.

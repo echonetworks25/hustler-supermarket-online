@@ -427,36 +427,15 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: promo-image-arrive 500ms ease-out both;
 }
-.promo-controls {
-  position: absolute;
-  right: 18px;
-  bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 6px 5px 13px;
-  border-radius: 4px;
-  background: color-mix(in oklab, var(--card) 92%, transparent);
-}
-.promo-controls > span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-right: 5px;
-  color: var(--steel);
-  font-size: 10px;
-  font-weight: 700;
-}
-.promo-controls > span i {
-  width: 16px;
-  height: 1px;
-  background: var(--border);
-}
-.promo-controls .size-icon,
-.promo-controls button {
-  width: 29px;
-  height: 29px;
+@keyframes promo-image-arrive {
+  from {
+    opacity: 0.74;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .store-promises {
   display: grid;
@@ -565,15 +544,15 @@ button {
   gap: 9px;
 }
 .category-tile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  position: relative;
+  display: block;
   min-width: 0;
-  height: 67px;
-  padding: 0 11px;
+  height: 112px;
+  overflow: hidden;
+  padding: 0;
   border: 0;
   border-radius: 4px;
-  background: var(--card);
+  background: var(--secondary);
   text-align: left;
   cursor: pointer;
   transition:
@@ -581,33 +560,45 @@ button {
     transform 0.16s ease;
 }
 .category-tile:hover {
-  background: var(--steel-light);
   transform: translateY(-2px);
 }
-.category-tile > span {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background: var(--steel-light);
-  color: var(--steel);
+.category-tile > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
 }
-.category-tile > span svg {
-  width: 17px;
-  height: 17px;
+.category-tile:hover > img {
+  transform: scale(1.04);
+}
+.category-tile-shade {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--steel-dark) 88%, transparent),
+    color-mix(in oklab, var(--steel-dark) 0%, transparent)
+  );
 }
 .category-tile strong {
-  flex: 1;
-  min-width: 0;
-  font-size: 11px;
+  position: absolute;
+  z-index: 1;
+  right: 26px;
+  bottom: 12px;
+  left: 12px;
+  color: var(--primary-foreground);
+  font-size: 12px;
   font-weight: 700;
 }
 .category-tile > svg {
+  position: absolute;
+  z-index: 1;
+  right: 9px;
+  bottom: 11px;
   width: 14px;
   flex: 0 0 auto;
-  color: var(--muted-foreground);
+  color: var(--primary-foreground);
 }
 .product-shelf {
   min-width: 0;
@@ -2278,24 +2269,6 @@ button {
     height: clamp(170px, 49vw, 270px);
     border-radius: 3px;
   }
-  .promo-controls {
-    right: 8px;
-    bottom: 8px;
-    gap: 4px;
-    padding: 3px 4px 3px 8px;
-  }
-  .promo-controls > span {
-    gap: 4px;
-    margin-right: 1px;
-    font-size: 8px;
-  }
-  .promo-controls button {
-    width: 26px;
-    height: 26px;
-  }
-  .promo-controls svg {
-    width: 14px;
-  }
   .store-promises {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -2353,23 +2326,18 @@ button {
     gap: 7px;
   }
   .category-tile {
-    height: 57px;
-    gap: 8px;
-    padding-inline: 8px;
-  }
-  .category-tile > span {
-    width: 31px;
-    height: 31px;
-  }
-  .category-tile > span svg {
-    width: 15px;
-    height: 15px;
+    height: 94px;
   }
   .category-tile strong {
+    right: 22px;
+    bottom: 9px;
+    left: 9px;
     font-size: 10px;
   }
   .category-tile > svg {
     width: 12px;
+    right: 7px;
+    bottom: 8px;
   }
   .product-rail {
     grid-auto-columns: minmax(145px, 43vw);
@@ -2753,12 +2721,7 @@ button {
     width: 31px;
   }
   .category-tile {
-    gap: 6px;
-    padding-inline: 6px;
-  }
-  .category-tile > span {
-    width: 28px;
-    height: 28px;
+    height: 86px;
   }
   .category-tile strong {
     font-size: 9px;

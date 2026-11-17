@@ -1,4 +1,6 @@
 - [x] Replace the template with the Hustler Supermarket mobile-first storefront and branded styles.
 - [x] Add supplied promotional artwork, locally relevant product imagery, and a custom cigar promotion image.
 - [x] Add interactive product details, cart, checkout, login, delivery information, and cookie settings.
-- [x] Verify the main shopping flow on desktop and mobile, run existing tests, and commit the changes.
+- [x] Add Vercel configuration and remove all app image dependencies on the Lovable asset CDN.
+- [x] Use the Hustler logo as the favicon, remove promo numbers/arrows, auto-rotate banners, and use imagery and clearer icons for categories.
+- [ ] Run tests, check the preview, and commit the changes.

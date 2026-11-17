@@ -11,8 +11,9 @@ import {
   Clock3,
   CookingPot,
   Heart,
+  HandHeart,
   House,
-  Leaf,
+  LeafyGreen,
   MapPin,
   Menu,
   Minus,
@@ -22,7 +23,6 @@ import {
   ShieldCheck,
   ShoppingBasket,
   ShoppingCart,
-  Sparkles,
   Store,
   UserRound,
   WalletCards,
@@ -43,6 +43,7 @@ import {
   calculateOrderTotal,
   categories,
   countItems,
+  categoryImages,
   deliveryFee,
   deliveryLocations,
   logoUrl,
@@ -82,9 +83,9 @@ export const Route = createFileRoute("/")({
 
 const IconByName: Record<string, typeof ShoppingBasket> = {
   basket: ShoppingBasket,
-  leaf: Leaf,
+  "leafy-green": LeafyGreen,
   cup: CookingPot,
-  sparkles: Sparkles,
+  "hand-heart": HandHeart,
   home: House,
   baby: Baby,
   glass: Wine,
@@ -215,10 +216,6 @@ function HustlerStorefront() {
     setCheckoutStep("payment");
   };
 
-  const advanceFeatured = (direction: number) => {
-    setSlide((current) => (current + direction + promotions.length) % promotions.length);
-  };
-
   const chooseCategory = (name: string) => {
     setActiveCategory(name);
     setMobileMenuOpen(false);
@@ -226,6 +223,13 @@ function HustlerStorefront() {
       .getElementById("shop-products")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  useEffect(() => {
+    const rotation = window.setInterval(() => {
+      setSlide((current) => (current + 1) % promotions.length);
+    }, 6000);
+    return () => window.clearInterval(rotation);
+  }, []);
 
   return (
     <main className="storefront-shell">
@@ -357,29 +361,12 @@ function HustlerStorefront() {
 
         {activePromotion && (
           <section className="featured-promo" aria-label={`${activePromotion.name} promotion`}>
-            <img src={activePromotion.src} alt={activePromotion.alt} fetchPriority="high" />
-            <div className="promo-controls" aria-label="Promotion controls">
-              <span>
-                {String(slide + 1).padStart(2, "0")} <i />{" "}
-                {String(promotions.length).padStart(2, "0")}
-              </span>
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Previous promotion"
-                onClick={() => advanceFeatured(-1)}
-              >
-                <ChevronLeft />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Next promotion"
-                onClick={() => advanceFeatured(1)}
-              >
-                <ChevronRight />
-              </Button>
-            </div>
+            <img
+              key={activePromotion.name}
+              src={activePromotion.src}
+              alt={activePromotion.alt}
+              fetchPriority="high"
+            />
           </section>
         )}
 
@@ -430,7 +417,7 @@ function HustlerStorefront() {
           </div>
           <div className="category-tiles">
             {categories.slice(1).map((category) => {
-              const Icon = IconByName[category.icon] ?? ShoppingBasket;
+              const image = categoryImages[category.name];
               return (
                 <button
                   className="category-tile"
@@ -438,9 +425,8 @@ function HustlerStorefront() {
                   type="button"
                   onClick={() => chooseCategory(category.name)}
                 >
-                  <span>
-                    <Icon aria-hidden="true" />
-                  </span>
+                  <img src={image?.src ?? logoUrl} alt={image?.alt ?? category.name} loading="lazy" />
+                  <span className="category-tile-shade" aria-hidden="true" />
                   <strong>{category.name}</strong>
                   <ChevronRight aria-hidden="true" />
                 </button>
@@ -1379,7 +1365,7 @@ function CheckoutFlow({
       {step === "details" && (
         <div className="checkout-step">
           <div className="checkout-heading">
-            <span className="eyebrow">CHECKOUT · 01</span>
+            <span className="eyebrow">DELIVERY DETAILS</span>
             <h2>Where should we bring it?</h2>
             <p>Your details help the team get your order to the right door.</p>
           </div>
@@ -1462,7 +1448,7 @@ function CheckoutFlow({
       {step === "payment" && (
         <div className="checkout-step">
           <div className="checkout-heading">
-            <span className="eyebrow">CHECKOUT · 02</span>
+            <span className="eyebrow">PAYMENT</span>
             <h2>How would you like to pay?</h2>
             <p>Choose a payment option for this preview.</p>
           </div>
