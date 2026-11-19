@@ -42,7 +42,7 @@ describe("Hustler storefront shopping rules", () => {
 
     expect(Object.keys(categoryImages)).toEqual(categories.slice(1).map(({ name }) => name));
     expect(imagePaths.length).toBeGreaterThan(0);
-    expect(imagePaths.every((path) => path.length > 0 && !path.includes("__l5e"))).toBe(true);
+    expect(imagePaths.every((path) => path.length > 0 && !/^https?:\/\//i.test(path))).toBe(true);
   });
 
   it("calculates the displayed basket subtotal and item count", () => {

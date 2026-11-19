@@ -3,4 +3,5 @@
 - [x] Add interactive product details, cart, checkout, login, delivery information, and cookie settings.
 - [x] Add Vercel configuration and remove all app image dependencies on the Lovable asset CDN.
 - [x] Use the Hustler logo as the favicon, remove promo numbers/arrows, auto-rotate banners, and use imagery and clearer icons for categories.
+- [ ] Add category-specific home shelves with products and always-visible view-more actions, then increase readable text sizes throughout.
 - [ ] Run tests, check the preview, and commit the changes.

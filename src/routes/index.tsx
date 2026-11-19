@@ -219,9 +219,11 @@ function HustlerStorefront() {
   const chooseCategory = (name: string) => {
     setActiveCategory(name);
     setMobileMenuOpen(false);
-    document
-      .getElementById("shop-products")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    requestAnimationFrame(() => {
+      document
+        .getElementById("shop-products")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
 
   useEffect(() => {
@@ -425,7 +427,11 @@ function HustlerStorefront() {
                   type="button"
                   onClick={() => chooseCategory(category.name)}
                 >
-                  <img src={image?.src ?? logoUrl} alt={image?.alt ?? category.name} loading="lazy" />
+                  <img
+                    src={image?.src ?? logoUrl}
+                    alt={image?.alt ?? category.name}
+                    loading="lazy"
+                  />
                   <span className="category-tile-shade" aria-hidden="true" />
                   <strong>{category.name}</strong>
                   <ChevronRight aria-hidden="true" />
@@ -510,62 +516,116 @@ function HustlerStorefront() {
           </div>
         </section>
 
-        <section className="product-shelf" id="shop-products" aria-labelledby="shop-title">
-          <div className="section-heading product-list-heading">
-            <div>
-              <span className="eyebrow">A little of everything</span>
-              <h2 id="shop-title">
-                {query
-                  ? `Results for “${query}”`
-                  : activeCategory === "All groceries"
-                    ? "Fresh finds & cupboard staples"
-                    : activeCategory}
-              </h2>
-            </div>
-            <label className="sort-select">
-              <span>Sort</span>
-              <select
-                aria-label="Sort products"
-                value={sortOrder}
-                onChange={(event) => setSortOrder(event.target.value as SortOrder)}
-              >
-                <option value="featured">Featured</option>
-                <option value="price-low">Price: low to high</option>
-                <option value="price-high">Price: high to low</option>
-              </select>
-              <ChevronDown aria-hidden="true" />
-            </label>
+        {activeCategory === "All groceries" && !query && (
+          <div className="category-product-shelves" aria-label="Shop every department">
+            {categories.slice(1).map((category) => {
+              const image = categoryImages[category.name];
+              const categoryProducts = products
+                .filter((product) => product.category === category.name)
+                .slice(0, 4);
+              return (
+                <section
+                  className="category-product-shelf"
+                  key={category.name}
+                  aria-labelledby={`shelf-${category.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}
+                >
+                  <div className="category-feature">
+                    <img
+                      src={image?.src ?? logoUrl}
+                      alt={image?.alt ?? category.name}
+                      loading="lazy"
+                    />
+                    <span className="category-feature-shade" aria-hidden="true" />
+                    <div className="category-feature-copy">
+                      <span className="eyebrow">Shop the aisle</span>
+                      <h2 id={`shelf-${category.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}>
+                        {category.name}
+                      </h2>
+                      <Button
+                        variant="secondary"
+                        className="category-view-more"
+                        onClick={() => chooseCategory(category.name)}
+                      >
+                        View more <ArrowRight aria-hidden="true" />
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="category-product-rail">
+                    {categoryProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        quantity={quantities[product.id] ?? 0}
+                        onOpen={openProduct}
+                        onAdd={addItem}
+                        onQuantity={setItemCount}
+                      />
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </div>
-          {filteredProducts.length ? (
-            <div className="product-grid">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  quantity={quantities[product.id] ?? 0}
-                  onOpen={openProduct}
-                  onAdd={addItem}
-                  onQuantity={setItemCount}
-                />
-              ))}
+        )}
+
+        {(query || activeCategory !== "All groceries") && (
+          <section className="product-shelf" id="shop-products" aria-labelledby="shop-title">
+            <div className="section-heading product-list-heading">
+              <div>
+                <span className="eyebrow">A little of everything</span>
+                <h2 id="shop-title">
+                  {query
+                    ? `Results for “${query}”`
+                    : activeCategory === "All groceries"
+                      ? "Fresh finds & cupboard staples"
+                      : activeCategory}
+                </h2>
+              </div>
+              <label className="sort-select">
+                <span>Sort</span>
+                <select
+                  aria-label="Sort products"
+                  value={sortOrder}
+                  onChange={(event) => setSortOrder(event.target.value as SortOrder)}
+                >
+                  <option value="featured">Featured</option>
+                  <option value="price-low">Price: low to high</option>
+                  <option value="price-high">Price: high to low</option>
+                </select>
+                <ChevronDown aria-hidden="true" />
+              </label>
             </div>
-          ) : (
-            <div className="empty-products">
-              <Search />
-              <h3>Nothing found just yet</h3>
-              <p>Try another search or browse all groceries.</p>
-              <Button
-                variant="default"
-                onClick={() => {
-                  setQuery("");
-                  setActiveCategory("All groceries");
-                }}
-              >
-                Browse all groceries
-              </Button>
-            </div>
-          )}
-        </section>
+            {filteredProducts.length ? (
+              <div className="product-grid">
+                {filteredProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    quantity={quantities[product.id] ?? 0}
+                    onOpen={openProduct}
+                    onAdd={addItem}
+                    onQuantity={setItemCount}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="empty-products">
+                <Search />
+                <h3>Nothing found just yet</h3>
+                <p>Try another search or browse all groceries.</p>
+                <Button
+                  variant="default"
+                  onClick={() => {
+                    setQuery("");
+                    setActiveCategory("All groceries");
+                  }}
+                >
+                  Browse all groceries
+                </Button>
+              </div>
+            )}
+          </section>
+        )}
 
         <section className="cigar-promo" aria-label="Cigars and spirits">
           <CigarBanner onShop={() => chooseCategory("Cigars & spirits")} />

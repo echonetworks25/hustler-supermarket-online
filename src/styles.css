@@ -507,6 +507,89 @@ button {
 .brand-shelf {
   margin-top: 36px;
 }
+.category-product-shelves {
+  display: grid;
+  gap: 26px;
+  margin-top: 30px;
+}
+.category-product-shelf {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.78fr) minmax(0, 2.2fr);
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+.category-feature {
+  position: relative;
+  min-height: 270px;
+  overflow: hidden;
+  background: var(--steel-dark);
+}
+.category-feature > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.category-feature:hover > img {
+  transform: scale(1.03);
+}
+.category-feature-shade {
+  position: absolute;
+  inset: 25% 0 0;
+  background: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--steel-dark) 92%, transparent),
+    color-mix(in oklab, var(--steel-dark) 0%, transparent)
+  );
+}
+.category-feature-copy {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+  color: var(--primary-foreground);
+}
+.category-feature-copy .eyebrow {
+  color: var(--primary-foreground);
+}
+.category-feature-copy h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.2;
+}
+.category-view-more {
+  min-height: 38px;
+  gap: 8px;
+  color: var(--steel-dark);
+  font-size: 13px;
+}
+.category-view-more svg {
+  width: 15px;
+  height: 15px;
+}
+.category-product-rail {
+  display: grid;
+  grid-auto-columns: minmax(160px, 1fr);
+  grid-auto-flow: column;
+  align-items: stretch;
+  gap: 11px;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.category-product-rail::-webkit-scrollbar {
+  display: none;
+}
 .section-heading {
   display: flex;
   align-items: end;
@@ -2105,12 +2188,7 @@ button {
     font-size: 10px;
   }
   .category-tile {
-    gap: 8px;
-    padding-inline: 8px;
-  }
-  .category-tile > span {
-    width: 31px;
-    height: 31px;
+    height: 102px;
   }
   .category-tile strong {
     font-size: 10px;
@@ -2327,6 +2405,36 @@ button {
   }
   .category-tile {
     height: 94px;
+  }
+  .category-product-shelves {
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .category-product-shelf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .category-feature {
+    min-height: 152px;
+  }
+  .category-feature-copy {
+    right: 12px;
+    bottom: 11px;
+    left: 12px;
+    gap: 5px;
+  }
+  .category-feature-copy h2 {
+    font-size: 19px;
+  }
+  .category-view-more {
+    min-height: 34px;
+    padding-inline: 11px;
+  }
+  .category-product-rail {
+    grid-auto-columns: minmax(153px, 47vw);
+    gap: 8px;
+    margin-right: -10px;
+    padding-right: 10px;
   }
   .category-tile strong {
     right: 22px;
@@ -2723,6 +2831,9 @@ button {
   .category-tile {
     height: 86px;
   }
+  .category-feature {
+    min-height: 140px;
+  }
   .category-tile strong {
     font-size: 9px;
   }
@@ -2748,6 +2859,32 @@ button {
   .cigar-banner-copy h2 {
     font-size: 22px;
   }
+}
+
+.storefront-shell
+  :is(
+    p,
+    a,
+    button,
+    small,
+    label,
+    input,
+    select,
+    textarea,
+    .eyebrow,
+    .store-crumb,
+    .product-brand-name,
+    .product-amount,
+    .product-badge,
+    .preview-price-note,
+    .mobile-bottom-nav span,
+    .brand-name small,
+    .footer-column button,
+    .cookie-actions button,
+    .checkout-progress small,
+    .sort-select
+  ) {
+  font-size: max(13px, 0.85em);
 }
 
 @media (prefers-reduced-motion: reduce) {
