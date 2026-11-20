@@ -686,6 +686,9 @@ button {
 .product-shelf {
   min-width: 0;
 }
+.product-list-idle {
+  display: none;
+}
 .shelf-arrows {
   display: flex;
   gap: 6px;
@@ -2866,25 +2869,71 @@ button {
     p,
     a,
     button,
-    small,
     label,
     input,
     select,
     textarea,
     .eyebrow,
     .store-crumb,
-    .product-brand-name,
-    .product-amount,
     .product-badge,
     .preview-price-note,
     .mobile-bottom-nav span,
-    .brand-name small,
     .footer-column button,
     .cookie-actions button,
     .checkout-progress small,
-    .sort-select
+    .sort-select,
+    .footer-bottom
   ) {
-  font-size: max(13px, 0.85em);
+  font-size: max(13px, 0.9em);
+}
+.storefront-shell small {
+  font-size: max(12px, 0.85em);
+}
+.storefront-shell .brand-name small {
+  font-size: 9px;
+}
+.storefront-shell .product-brand-name,
+.storefront-shell .product-amount {
+  font-size: 12px;
+}
+.storefront-shell .product-name-button strong {
+  font-size: 14px;
+}
+.storefront-shell .product-price-row strong {
+  font-size: 16px;
+}
+.storefront-shell .category-tile strong {
+  font-size: 14px;
+}
+.storefront-shell .category-feature-copy h2 {
+  font-size: 24px;
+}
+.storefront-shell .section-heading h2,
+.storefront-shell .category-heading h2 {
+  font-size: 23px;
+}
+.storefront-shell .category-navigation .category-link,
+.storefront-shell .category-navigation .all-categories {
+  font-size: 12px;
+}
+.storefront-shell .utility-row p,
+.storefront-shell .utility-links button {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .storefront-shell .brand-name small {
+    font-size: 8px;
+  }
+  .storefront-shell .category-tile strong {
+    font-size: 13px;
+  }
+  .storefront-shell .category-feature-copy h2 {
+    font-size: 21px;
+  }
+  .storefront-shell .section-heading h2,
+  .storefront-shell .category-heading h2 {
+    font-size: 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

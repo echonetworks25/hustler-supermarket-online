@@ -227,6 +227,7 @@ function HustlerStorefront() {
   };
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rotation = window.setInterval(() => {
       setSlide((current) => (current + 1) % promotions.length);
     }, 6000);
@@ -568,64 +569,66 @@ function HustlerStorefront() {
           </div>
         )}
 
-        {(query || activeCategory !== "All groceries") && (
-          <section className="product-shelf" id="shop-products" aria-labelledby="shop-title">
-            <div className="section-heading product-list-heading">
-              <div>
-                <span className="eyebrow">A little of everything</span>
-                <h2 id="shop-title">
-                  {query
-                    ? `Results for “${query}”`
-                    : activeCategory === "All groceries"
-                      ? "Fresh finds & cupboard staples"
-                      : activeCategory}
-                </h2>
-              </div>
-              <label className="sort-select">
-                <span>Sort</span>
-                <select
-                  aria-label="Sort products"
-                  value={sortOrder}
-                  onChange={(event) => setSortOrder(event.target.value as SortOrder)}
-                >
-                  <option value="featured">Featured</option>
-                  <option value="price-low">Price: low to high</option>
-                  <option value="price-high">Price: high to low</option>
-                </select>
-                <ChevronDown aria-hidden="true" />
-              </label>
+        <section
+          className={`product-shelf ${query || activeCategory !== "All groceries" ? "product-list-active" : "product-list-idle"}`}
+          id="shop-products"
+          aria-labelledby="shop-title"
+        >
+          <div className="section-heading product-list-heading">
+            <div>
+              <span className="eyebrow">A little of everything</span>
+              <h2 id="shop-title">
+                {query
+                  ? `Results for “${query}”`
+                  : activeCategory === "All groceries"
+                    ? "Fresh finds & cupboard staples"
+                    : activeCategory}
+              </h2>
             </div>
-            {filteredProducts.length ? (
-              <div className="product-grid">
-                {filteredProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    quantity={quantities[product.id] ?? 0}
-                    onOpen={openProduct}
-                    onAdd={addItem}
-                    onQuantity={setItemCount}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="empty-products">
-                <Search />
-                <h3>Nothing found just yet</h3>
-                <p>Try another search or browse all groceries.</p>
-                <Button
-                  variant="default"
-                  onClick={() => {
-                    setQuery("");
-                    setActiveCategory("All groceries");
-                  }}
-                >
-                  Browse all groceries
-                </Button>
-              </div>
-            )}
-          </section>
-        )}
+            <label className="sort-select">
+              <span>Sort</span>
+              <select
+                aria-label="Sort products"
+                value={sortOrder}
+                onChange={(event) => setSortOrder(event.target.value as SortOrder)}
+              >
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+              </select>
+              <ChevronDown aria-hidden="true" />
+            </label>
+          </div>
+          {filteredProducts.length ? (
+            <div className="product-grid">
+              {filteredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  quantity={quantities[product.id] ?? 0}
+                  onOpen={openProduct}
+                  onAdd={addItem}
+                  onQuantity={setItemCount}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="empty-products">
+              <Search />
+              <h3>Nothing found just yet</h3>
+              <p>Try another search or browse all groceries.</p>
+              <Button
+                variant="default"
+                onClick={() => {
+                  setQuery("");
+                  setActiveCategory("All groceries");
+                }}
+              >
+                Browse all groceries
+              </Button>
+            </div>
+          )}
+        </section>
 
         <section className="cigar-promo" aria-label="Cigars and spirits">
           <CigarBanner onShop={() => chooseCategory("Cigars & spirits")} />
